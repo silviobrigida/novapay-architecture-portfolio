@@ -34,18 +34,23 @@ quebrar, numa tarde, explicado em uma página.
 
 | Risco | Quanto custaria para o negócio |
 |---|---|
-| Nenhum segundo servidor: um ponto único de falha | [a sua frase, por ex. se ele cair, nenhum lojista recebe naquela noite] |
-| Backups parados há [N] dias (copie o N dos seus achados) | [...] |
-| Página de admin e SSH abertos para a internet | [...] |
+| Nenhum segundo servidor: um ponto único de falha | Se ele cair, nenhum lojista recebe: são cerca de $257 por noite retidos da Bean & Bloom, quase $2.000 em uma semana. |
+| Backups parados há 47 dias | Se o disco morrer, perdemos 47 dias de histórico de payouts. As tabelas não têm cópia, e o livro-razão (573 pagamentos, 381 lançamentos) teria que ser refeito à mão. |
+| Página de admin e SSH abertos para a internet | Quem invadir controla a máquina que paga os lojistas e pode desviar payouts. A página de admin usa a senha padrão. |
 
-- **Modelo de custos:** cerca de [$… por mês] no total (copie do seu `architecture/PRICES.md`); o que mais pesa: [o
-  servidor antigo, cerca de … do total].
+- **Modelo de custos:** cerca de $2,17 por mês no total, pelo preço público da AWS em *********, sem nível gratuito. O que mais pesa: o servidor antigo, cerca de 56% do total ($1,22 por mês), mesmo ficando ligado só 27 minutos por dia.
 
 | Peça | Por mês |
 |---|---|
-| [a peça mais cara] | [$...] |
-| [...] | [$...] |
-| **Total** | [$...] |
+| Disco EBS de 8 GB do servidor antigo (cobrado 24 h por dia) | $0,64 |
+| 4 alarmes do servidor antigo | $0,40 |
+| 4 alarmes de throttling do DynamoDB | $0,40 |
+| Secret `novapay-agent-key` (Secrets Manager) | $0,40 |
+| Servidor EC2 t4g.micro antigo (13,5 h por mês) | $0,11 |
+| Lambda (API e checagens de status) | $0,11 |
+| IP público do servidor antigo | $0,07 |
+| Demais peças (S3, CloudFront, API Gateway, DynamoDB, Logs, EventBridge) | $0,04 |
+| **Total** | **$2,17** |
 
 - **Entregues:** o diagrama como código, o `PRICES.md` e o `ARCHITECTURE.md` ("Como a NovaPay funciona", uma página
   para a CTO), versionados no GitHub.
@@ -66,15 +71,15 @@ quebrar, numa tarde, explicado em uma página.
 4. O agente `cost-analyst` coloca preço; os riscos vão em vermelho; a página única vai para a CTO.
 
 ## O que eu aprendi
-- [uma coisa sobre dirigir agentes de IA numa revisão de arquitetura]
-- [uma coisa sobre proteções: somente leitura e o hook]
-- [uma coisa sobre apresentar riscos e custos para uma liderança]
+- Dirigir agentes é dar um pedido fechado (passos numerados, formato da resposta, "planeje e espere o meu OK") e conferir as evidências que eles trazem. Por exemplo, o agente corrigiu as horas do servidor de 30 para 27 minutos por dia, medindo na conta em vez de supor.
+- Somente leitura de verdade precisa de duas camadas: uma identidade na AWS com permissões limitadas e um hook que bloqueia qualquer comando que muda algo, mesmo que o agente tente.
+- Para a liderança, risco se explica em dinheiro e em dias ("$257 por noite sem pagar", "47 dias sem backup"), e custo se explica pelo que mais pesa: mais da metade da conta é um servidor antigo que fica ligado 27 minutos por dia.
 
 ## Tecnologias
 AWS (CloudFormation, CloudFront, S3, API Gateway, Lambda, DynamoDB, EventBridge, CloudWatch, EC2, Price List) ·
 Python `diagrams` · draw.io · Claude Code · agentes de IA · Git/GitHub
 
 ---
-[Seu nome] · [o link do seu LinkedIn]
+Silvio Santa Brigida da Silva · https://www.linkedin.com/in/silviosantabrigida
 
 Construído na prática durante o AI Agents Bootcamp (The Cloud Bootcamp).
