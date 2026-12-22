@@ -6,7 +6,7 @@ Projeto prático baseado em um cenário real de fintech: uma revisão de arquite
 implantada na minha própria conta AWS, conduzida dirigindo um time de agentes de IA
 (Claude Code).
 
-![A arquitetura da plataforma, com o ponto único de falha em vermelho](novapay.png)
+![A arquitetura da plataforma, com o ponto único de falha em vermelho](04-diagrama-novapay-com-o-servidor-legado-em-vermelho.png)
 
 ## O problema
 A plataforma não tinha documentação de arquitetura: nenhum diagrama, nenhuma decisão registrada, nenhuma ideia do
